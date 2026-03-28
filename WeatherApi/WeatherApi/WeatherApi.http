@@ -1,0 +1,18 @@
+@WeatherApi_HostAddress = http://localhost:7002
+// Профиль «http» в launchSettings.json. Для HTTPS: https://localhost:7001
+
+### Погода по городу (параметр days по умолчанию = 1)
+GET {{WeatherApi_HostAddress}}/api/v1/weather/London
+Accept: application/json
+
+### Погода по городу с прогнозом на несколько дней (1–14)
+GET {{WeatherApi_HostAddress}}/api/v1/weather/Moscow?days=3
+Accept: application/json
+
+### Фиксированный маршрут для Москвы (внутри — запрос к API с городом Moscow)
+GET {{WeatherApi_HostAddress}}/api/v1/weather/moskva?days=2
+Accept: application/json
+
+### Город с пробелом в пути (URL-кодирование)
+GET {{WeatherApi_HostAddress}}/api/v1/weather/Saint%20Petersburg?days=1
+Accept: application/json

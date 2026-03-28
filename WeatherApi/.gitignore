@@ -1,0 +1,70 @@
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.userprefs
+
+## Rider
+.idea/
+*.sln.iml
+
+## NuGet
+*.nupkg
+**/*.nuget.props
+**/*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Test & coverage
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+
+## ASP.NET
+**/wwwroot/lib/
+*.dbmdl
+*.jfm
+*.pfx
+*.publishsettings
+orleans.codegen.cs
+
+## Secrets (uncomment if you keep local overrides out of repo)
+# appsettings.*.local.json
+# secrets.json
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Misc
+*.tmp
+*.temp
+*.log
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc

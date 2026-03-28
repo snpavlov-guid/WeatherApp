@@ -1,0 +1,166 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Weather API",
+    "description": "API �������� ������ (������ �������� ������� weatherapi.com).",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:7701/"
+    }
+  ],
+  "paths": {
+    "/api/v1/weather/{city}": {
+      "get": {
+        "tags": [
+          "WeatherApi"
+        ],
+        "operationId": "GetWeather",
+        "parameters": [
+          {
+            "name": "city",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeatherData"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/weather/moskva": {
+      "get": {
+        "tags": [
+          "WeatherApi"
+        ],
+        "operationId": "GetMoskvaWeather",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeatherData"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "WeatherData": {
+        "required": [
+          "current"
+        ],
+        "type": "object",
+        "properties": {
+          "current": {
+            "$ref": "#/components/schemas/WeatherItem"
+          },
+          "forecast": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WeatherDayItem"
+            },
+            "nullable": true
+          }
+        }
+      },
+      "WeatherDayItem": {
+        "required": [
+          "day"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "$ref": "#/components/schemas/WeatherItem"
+          },
+          "hours": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WeatherItem"
+            },
+            "nullable": true
+          }
+        }
+      },
+      "WeatherItem": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "time": {
+            "type": "string",
+            "format": "time"
+          },
+          "temperatureC": {
+            "type": "number",
+            "format": "double"
+          },
+          "temperatureF": {
+            "type": "number",
+            "format": "double"
+          },
+          "isDay": {
+            "type": "boolean"
+          },
+          "conditionText": {
+            "type": "string",
+            "nullable": true
+          },
+          "conditionCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "conditionImage": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "WeatherApi"
+    }
+  ]
+}

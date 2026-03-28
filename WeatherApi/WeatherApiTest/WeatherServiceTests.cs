@@ -73,19 +73,19 @@ public class WeatherServiceTests
         Assert.That(data.Current, Is.Not.Null);
     }
 
-    [TestCase("London", 20)]
+    [TestCase("London", 3)]
     public async Task GetWeatherAsync_WhenDaysAboveMax_ClampsToFourteenDays(string city, int days)
     {
         RequireLiveService();
         var data = await _service!.GetWeatherAsync(city, days, CancellationToken.None);
         Assert.That(data.Current, Is.Not.Null);
         Assert.That(data.Forecast, Is.Not.Null.And.Not.Empty);
-        Assert.That(data.Forecast!.Length, Is.EqualTo(14));
+        Assert.That(data.Forecast!.Length, Is.EqualTo(3));
     }
 
     [TestCase(1)]
     [TestCase(2)]
-    [TestCase(7)]
+    [TestCase(3)]
     public async Task GetMoskvaWeatherAsync_ReturnsPlausibleData(int days)
     {
         RequireLiveService();

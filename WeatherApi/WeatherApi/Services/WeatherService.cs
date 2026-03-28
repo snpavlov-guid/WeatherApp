@@ -36,6 +36,8 @@ public class WeatherService(HttpClient httpClient, IOptions<WeatherApiSettings> 
         using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken).ConfigureAwait(false);
         var root = doc.RootElement;
 
+        var content = doc.ToString();
+
         if (root.TryGetProperty("error", out var error))
         {
             var message = error.TryGetProperty("message", out var msgEl)

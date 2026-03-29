@@ -26,8 +26,7 @@ public sealed class ApiExceptionHandler(ILogger<ApiExceptionHandler> logger, IHo
             Type = "https://tools.ietf.org/html/rfc7231#section-6.6.1",
         };
 
-        if (environment.IsDevelopment())
-            problemDetails.Detail = exception.Message;
+        problemDetails.Detail = exception.Message;
 
         httpContext.Response.StatusCode = problemDetails.Status!.Value;
         await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken).ConfigureAwait(false);

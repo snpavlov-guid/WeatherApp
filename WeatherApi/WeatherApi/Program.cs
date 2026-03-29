@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi.Models;
 using Serilog;
 using WeatherApi.Api;
@@ -15,7 +14,7 @@ builder.Host.UseSerilog((context, services, loggerConfiguration) =>
         .ReadFrom.Services(services)
         .Enrich.FromLogContext());
 
-// Конфигурируем сервисы приложения
+// РљРѕРЅС„РёРіСѓСЂРёСЂСѓРµРј СЃРµСЂРІРёСЃС‹ РїСЂРёР»РѕР¶РµРЅРёСЏ
 ApplicationConfig.AddApplicationServices(builder.Services, builder.Configuration);
 
 builder.Services.AddProblemDetails();
@@ -28,7 +27,7 @@ builder.Services.AddOpenApi(options =>
         document.Info ??= new OpenApiInfo();
         document.Info.Title = "Weather API";
         document.Info.Version = "v1";
-        document.Info.Description = "API прогноза погоды (данные внешнего сервиса weatherapi.com).";
+        document.Info.Description = "API РїСЂРѕРіРЅРѕР·Р° РїРѕРіРѕРґС‹ (РґР°РЅРЅС‹Рµ РІРЅРµС€РЅРµРіРѕ СЃРµСЂРІРёСЃР° weatherapi.com).";
         return Task.CompletedTask;
     });
 });
@@ -52,18 +51,16 @@ app.UseExceptionHandler();
 app.UseHttpsRedirection();
 app.UseCors();
 
-if (app.Environment.IsDevelopment())
+app.UseSwagger();
+app.UseSwaggerUI(options =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI(options =>
-    {
-        options.SwaggerEndpoint("/openapi/v1.json", "Weather API v1");
-    });
-}
+    options.SwaggerEndpoint("/openapi/v1.json", "Weather API v1");
+});
+
 
 app.MapOpenApi();
 
-// Мапируем методы АПИ
+// РњР°РїРёСЂСѓРµРј РјРµС‚РѕРґС‹ РђРџР
 WeatherApiMethods.MapWeatherApiMethods(app);
 
 try

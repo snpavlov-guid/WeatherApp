@@ -1,73 +1,63 @@
-# React + TypeScript + Vite
+# WeatherUI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Назначение
 
-Currently, two official plugins are available:
+Веб-клиент для просмотра прогноза погоды (модель «Москва»): загрузка данных с REST API бэкенда, отображение текущих условий и прогноза по дням. Интерфейс на русском языке.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Состав
 
-## React Compiler
+| Область | Содержимое |
+|--------|------------|
+| **Стек** | React 19, TypeScript, Vite 8, Redux Toolkit, react-redux |
+| **`src/app`** | Корневое приложение: `App`, провайдер стора, глобальные стили, разрешение переменных среды (`env.ts`) — в т.ч. runtime из `window.app.env` |
+| **`src/pages/WeatherPage`** | Страница с виджетами погоды |
+| **`src/features/weather-moskva`** | Фича: slice, типы, API-клиент (`weather/moskva`), UI прогноза и ошибок |
+| **`src/widgets`** | Переиспользуемые виджеты: плитка, «полоса» погоды |
+| **`public/env-config.js`** | Заглушка для dev; в Docker при старте контейнера перезаписывается скриптом из `docker/app-env.sh` |
+| **`docker/`** | Dockerfile, nginx, генерация runtime-конфига для браузера |
+| **`docker_compose/`** | Compose-файл для сборки образа и запуска контейнера |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Переменные среды (префикс `VITE_`):**
 
-## Expanding the ESLint configuration
+- `VITE_APIURL` — базовый URL REST API (обязателен для запросов погоды), например `http://localhost:7701/api/v1/`.
+- `VITE_OPENAPIURL` — URL спецификации OpenAPI (для скрипта `npm run openapi:fetch`, не обязателен для работы UI в браузере).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Локально их удобно задавать в `src/.env` (как принято для Vite). В Docker значения передаются в контейнер и попадают в `env-config.js`; в коде приоритет у runtime-значений из `window.app.env`, затем `import.meta.env`.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Сборка
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Требуется Node.js с поддержкой текущих версий зависимостей (см. `package.json`).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Артефакт — каталог `dist/`. Перед сборкой задайте `VITE_APIURL` (и при необходимости `VITE_OPENAPIURL`) в окружении или в `src/.env`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Полезные команды:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `npm run dev` — режим разработки (Vite).
+- `npm run preview` — локальный просмотр production-сборки.
+- `npm run lint` — ESLint.
+- `npm run openapi:fetch` — загрузка OpenAPI по `VITE_OPENAPIURL`.
+
+## Сборка в Dockerе
+
+Образ: многостадийная сборка (`docker/Dockerfile`) — Node для `npm ci` и `npm run build`, затем nginx для раздачи статики из `dist`. При **старте** контейнера скрипт `/docker-entrypoint.d/40-app-env.sh` собирает из переменных окружения контейнера все `VITE_*` и записывает `/usr/share/nginx/html/env-config.js`, чтобы браузер получал актуальные URL без пересборки образа.
+
+Из каталога `docker_compose/`:
+
+```bash
+docker compose -f weatherui-docker-compose.yml build
+docker compose -f weatherui-docker-compose.yml up -d
 ```
+
+Из каталога `WeatherUI`:
+
+```bash
+docker compose -f docker_compose/weatherui-docker-compose.yml up --build
+```
+
+По умолчанию UI доступен на порту **31022** (маппинг на 80 в контейнере). Параметры API задаются в секции `environment` compose-файла или через `.env` рядом с compose (подстановка `${VARIABLE}`).
+

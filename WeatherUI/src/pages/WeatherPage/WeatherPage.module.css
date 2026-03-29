@@ -12,12 +12,29 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
+  justify-content: flex-start;
+  padding: 0.75rem 1rem 1.5rem;
+  gap: 0.65rem;
   text-align: center;
   border: none;
   border-radius: 0;
   background: color-mix(in srgb, var(--bg) 92%, var(--text-h));
+}
+
+.title {
+  margin: 0;
+  width: 100%;
+  max-width: min(
+    100%,
+    calc(24 * 5.5rem + 23 * 0.4rem + 2.5rem)
+  );
+  text-align: center;
+  font-family: var(--sans);
+  font-weight: 500;
+  color: var(--text-h);
+  font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
 }
 
 .subtitle {

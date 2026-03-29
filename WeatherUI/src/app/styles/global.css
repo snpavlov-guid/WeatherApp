@@ -4,6 +4,9 @@
   --bg: #fff;
   --border: #e5e4e7;
   --accent: #aa3bff;
+  /* Ссылки и активные акценты (синий чуть темнее «основного» синего ссылки) */
+  --accent-blue: #2563eb;
+  --accent-blue-strong: #1d4ed8;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
 
@@ -29,6 +32,8 @@
     --bg: #16171d;
     --border: #2e303a;
     --accent: #c084fc;
+    --accent-blue: #60a5fa;
+    --accent-blue-strong: #3b82f6;
   }
 }
 

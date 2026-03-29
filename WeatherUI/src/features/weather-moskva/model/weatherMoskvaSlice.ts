@@ -1,16 +1,37 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
-import { fetchMoskvaWeather } from '../api/moskva-weather-api'
+import {
+  fetchMoskvaWeather,
+  WeatherServerError,
+} from '../api/moskva-weather-api'
 import type { WeatherData } from './types'
+
+export type WeatherMoskvaServerErrorPayload = {
+  kind: 'server'
+  status: number
+  title: string
+  detail: string
+}
+
+export type WeatherMoskvaError = WeatherMoskvaServerErrorPayload | string
 
 export const fetchWeatherMoskva = createAsyncThunk<
   WeatherData,
   number,
-  { rejectValue: string }
+  { rejectValue: WeatherMoskvaError }
 >('weatherMoskva/fetch', async (days, { rejectWithValue }) => {
   try {
     return await fetchMoskvaWeather(days)
   } catch (e) {
-    const message = e instanceof Error ? e.message : 'Unknown error'
+    if (e instanceof WeatherServerError) {
+      return rejectWithValue({
+        kind: 'server',
+        status: e.status,
+        title: e.title,
+        detail: e.detail,
+      })
+    }
+    const message =
+      e instanceof Error ? e.message : 'Неизвестная ошибка'
     return rejectWithValue(message)
   }
 })
@@ -20,7 +41,7 @@ type RequestStatus = 'idle' | 'loading' | 'succeeded' | 'failed'
 export type WeatherMoskvaState = {
   data: WeatherData | null
   status: RequestStatus
-  error: string | null
+  error: WeatherMoskvaError | null
 }
 
 const initialState: WeatherMoskvaState = {
@@ -46,8 +67,11 @@ const weatherMoskvaSlice = createSlice({
       .addCase(fetchWeatherMoskva.rejected, (state, action) => {
         state.status = 'failed'
         state.error =
-          action.payload ??
-          (action.error.message ? String(action.error.message) : 'Request failed')
+          action.payload !== undefined
+            ? action.payload
+            : action.error.message
+              ? String(action.error.message)
+              : 'Запрос не выполнен'
       })
   },
 })

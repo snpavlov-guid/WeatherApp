@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "Weather API",
-    "description": "API �������� ������ (������ �������� ������� weatherapi.com).",
+    "description": "API прогноза погоды (данные внешнего сервиса weatherapi.com).",
     "version": "v1"
   },
   "servers": [

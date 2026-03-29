@@ -81,11 +81,12 @@ docker run --rm -p 8080:8080 weatherapi:local
 
 Приложение в образе слушает порт **8080** (`ASPNETCORE_URLS`). Переменные `WeatherApiSettings__Url` и `WeatherApiSettings__Key` можно задать в Dockerfile, при `docker run -e` или в Compose — они переопределяют значения из `appsettings.json`.
 
-**Docker Compose** (файл `DockerCompose/weatherapi.yml`), из каталога `WeatherApi/DockerCompose`:
+**Docker Compose** (файл `DockerCompose/weatherapi.yml`), из каталога `WeatherApi/DockerCompose`, запуск из каталога WeatherApi:
 
 ```bash
-docker compose -f weatherapi.yml build
-docker compose -f weatherapi.yml up
+docker compose -f DockerCompose/weatherapi.yml build
+docker compose -f DockerCompose/weatherapi.yml up
+docker compose -f DockerCompose/weatherapi.yml up --build
 ```
 
 В `weatherapi.yml` заданы проброс порта хоста на контейнерный **8080** и переменные окружения для WeatherAPI.com. После `up` API доступно на `http://localhost:<порт_из_compose>/` (конкретный порт смотрите в секции `ports` файла).

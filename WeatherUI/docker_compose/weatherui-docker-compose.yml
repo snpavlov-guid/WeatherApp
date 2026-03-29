@@ -1,0 +1,13 @@
+services:
+  weatherui:
+    container_name: weatherui
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: production
+    environment:
+      VITE_APIURL: "http://localhost:7701/api/v1/"
+      VITE_OPENAPIURL: "http://localhost:7701/openapi/v1.json"
+    ports:
+      - "7702:80"
+    restart: unless-stopped

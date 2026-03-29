@@ -1,0 +1,24 @@
+services:
+  weatherapi:
+    build:
+      context: ../WeatherApi
+      dockerfile: Docker/Dockerfile
+    ports:
+      - "7801:8080"
+    environment:
+      WeatherApiSettings__Url: https://api.weatherapi.com/v1/
+      WeatherApiSettings__Key: fa8b3df74d4042b9aa7135114252304
+
+  weatherui:
+    build:
+      context: ../WeatherUI
+      dockerfile: docker/Dockerfile
+      target: production
+    depends_on:
+      - weatherapi
+    environment:
+      VITE_APIURL: "http://localhost:7801/api/v1/"
+      VITE_OPENAPIURL: "http://localhost:7801/openapi/v1.json"
+    ports:
+      - "7802:80"
+    restart: unless-stopped
